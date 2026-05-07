@@ -1,0 +1,1132 @@
+\documentclass[12pt,a4paper]{article}
+
+% ============================================
+% PACKAGES
+% ============================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{listings}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{tcolorbox}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{tikz}
+\usepackage{amsmath}
+
+% ============================================
+% CONFIGURATION
+% ============================================
+\geometry{margin=2.5cm, top=3cm, bottom=3cm}
+
+% Couleurs personnalisées
+\definecolor{primaryblue}{RGB}{0, 82, 155}
+\definecolor{darkblue}{RGB}{0, 51, 102}
+\definecolor{lightblue}{RGB}{230, 240, 250}
+\definecolor{codebg}{RGB}{245, 245, 245}
+\definecolor{codegreen}{RGB}{0, 128, 0}
+\definecolor{codegray}{RGB}{128, 128, 128}
+\definecolor{codepurple}{RGB}{128, 0, 128}
+\definecolor{codeblue}{RGB}{0, 0, 200}
+\definecolor{accentred}{RGB}{180, 30, 30}
+
+% Hyperref
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primaryblue,
+    urlcolor=primaryblue,
+    citecolor=primaryblue
+}
+
+% En-têtes et pieds de page
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{codegray}{TP3 -- Java EE}}
+\fancyhead[R]{\small\textcolor{codegray}{RT3 -- Groupe 2}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% Titres
+\titleformat{\section}
+    {\Large\bfseries\color{primaryblue}}
+    {\thesection.}{0.5em}{}[\titlerule]
+
+\titleformat{\subsection}
+    {\large\bfseries\color{darkblue}}
+    {\thesubsection.}{0.5em}{}
+
+\titleformat{\subsubsection}
+    {\normalsize\bfseries\color{darkblue}}
+    {\thesubsubsection.}{0.5em}{}
+
+% Configuration listings pour Java
+\lstdefinestyle{javastyle}{
+    language=Java,
+    basicstyle=\ttfamily\footnotesize,
+    backgroundcolor=\color{codebg},
+    keywordstyle=\color{codeblue}\bfseries,
+    stringstyle=\color{accentred},
+    commentstyle=\color{codegreen}\itshape,
+    numberstyle=\tiny\color{codegray},
+    numbers=left,
+    numbersep=8pt,
+    frame=single,
+    framerule=0.5pt,
+    rulecolor=\color{codegray!50},
+    breaklines=true,
+    breakatwhitespace=true,
+    tabsize=4,
+    showstringspaces=false,
+    captionpos=b,
+    aboveskip=10pt,
+    belowskip=10pt,
+    xleftmargin=15pt,
+    framexleftmargin=15pt,
+    morekeywords={var, record, sealed, permits, yield, String, Optional, List}
+}
+\lstset{style=javastyle}
+
+% Configuration listings pour properties
+\lstdefinestyle{propstyle}{
+    basicstyle=\ttfamily\footnotesize,
+    backgroundcolor=\color{codebg},
+    keywordstyle=\color{codeblue},
+    commentstyle=\color{codegreen}\itshape,
+    frame=single,
+    framerule=0.5pt,
+    rulecolor=\color{codegray!50},
+    breaklines=true,
+    showstringspaces=false,
+    aboveskip=10pt,
+    belowskip=10pt,
+}
+
+% Configuration listings pour HTML
+\lstdefinestyle{htmlstyle}{
+    language=HTML,
+    basicstyle=\ttfamily\footnotesize,
+    backgroundcolor=\color{codebg},
+    keywordstyle=\color{codeblue}\bfseries,
+    stringstyle=\color{accentred},
+    commentstyle=\color{codegreen}\itshape,
+    frame=single,
+    framerule=0.5pt,
+    rulecolor=\color{codegray!50},
+    breaklines=true,
+    showstringspaces=false,
+    aboveskip=10pt,
+    belowskip=10pt,
+    morekeywords={th:text, th:href, th:action, th:each, th:if, th:unless,
+                  th:value, th:placeholder, th:replace, th:fragment,
+                  th:lang, th:dir, th:classappend, th:selected}
+}
+
+% Boîtes colorées
+\tcbuselibrary{skins, breakable}
+
+\newtcolorbox{infobox}[1][]{
+    colback=lightblue,
+    colframe=primaryblue,
+    fonttitle=\bfseries,
+    title=#1,
+    breakable,
+    arc=3pt,
+    boxrule=0.8pt
+}
+
+\newtcolorbox{commentbox}[1][]{
+    colback=green!5,
+    colframe=green!50!black,
+    fonttitle=\bfseries,
+    title=#1,
+    breakable,
+    arc=3pt,
+    boxrule=0.8pt
+}
+
+\newtcolorbox{warningbox}[1][]{
+    colback=orange!5,
+    colframe=orange!70!black,
+    fonttitle=\bfseries,
+    title=#1,
+    breakable,
+    arc=3pt,
+    boxrule=0.8pt
+}
+
+% Commande pour placeholder de capture
+\newcommand{\capturePlaceholder}[1]{%
+    \begin{center}
+        \fbox{%
+            \begin{minipage}{0.85\textwidth}
+                \centering
+                \vspace{2cm}
+                \textcolor{codegray}{\large\textbf{[ CAPTURE D'ÉCRAN ]}}\\[0.5cm]
+                \textcolor{codegray}{#1}
+                \vspace{2cm}
+            \end{minipage}
+        }
+    \end{center}
+}
+
+% ============================================
+% DÉBUT DU DOCUMENT
+% ============================================
+\begin{document}
+
+% ============================================
+% PAGE DE GARDE
+% ============================================
+\begin{titlepage}
+    \begin{center}
+
+        \vspace*{0.5cm}
+
+        % Logo placeholder
+        \fbox{%
+            \begin{minipage}{0.3\textwidth}
+                \centering
+                \vspace{1.5cm}
+                \textcolor{codegray}{\textbf{[ LOGO ]}}\\[0.3cm]
+                \textcolor{codegray}{\small Insérer le logo ici}
+                \vspace{1.5cm}
+            \end{minipage}
+        }
+        % OU décommenter la ligne suivante pour insérer un logo :
+        % \includegraphics[width=0.3\textwidth]{logo.png}
+
+        \vspace{1.5cm}
+
+        \rule{\textwidth}{1.5pt}\\[0.4cm]
+        {\Huge\bfseries\textcolor{primaryblue}{Compte Rendu TP3}}\\[0.3cm]
+        {\LARGE\textcolor{darkblue}{Portail Événements Étudiants Multilingue}}\\[0.2cm]
+        \rule{\textwidth}{1.5pt}
+
+        \vspace{1.5cm}
+
+        % Informations
+        \begin{tabular}{>{\bfseries\color{primaryblue}}r l}
+            Matière : & Java EE \\[0.4cm]
+            Professeur : & Mme Saloua Ben Yahia \\[0.4cm]
+            Filière : & RT3 -- Groupe 2 \\[0.4cm]
+        \end{tabular}
+
+        \vspace{1.5cm}
+
+        % Réalisé par
+        \begin{tcolorbox}[
+            colback=lightblue,
+            colframe=primaryblue,
+            width=0.7\textwidth,
+            arc=5pt,
+            boxrule=1pt,
+            halign=center
+        ]
+            {\large\bfseries\textcolor{primaryblue}{Réalisé par :}}\\[0.4cm]
+            {\large Jed Jmili}\\[0.2cm]
+            {\large Mohamed Aziz Rahmouni}\\[0.2cm]
+            {\large Salah Chafai}
+        \end{tcolorbox}
+
+        \vfill
+
+        % Année universitaire
+        \rule{0.5\textwidth}{0.5pt}\\[0.3cm]
+        {\Large\bfseries Année Universitaire : 2025 -- 2026}
+
+    \end{center}
+\end{titlepage}
+
+% ============================================
+% TABLE DES MATIÈRES
+% ============================================
+\newpage
+\tableofcontents
+\newpage
+
+% ============================================
+%               PARTIE A
+% ============================================
+\part*{Partie A -- Prototypes Spring}
+\addcontentsline{toc}{part}{Partie A -- Prototypes Spring}
+
+\section{Prototype 1 : Projet Spring Boot de base}
+
+\subsection{Objectif}
+Créer un premier projet Spring Boot fonctionnel avec un contrôleur REST simple retournant un message.
+
+\subsection{Code et Configuration}
+
+\begin{lstlisting}[caption={Classe principale -- Application Spring Boot}]
+@SpringBootApplication
+public class DemoApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(DemoApplication.class, args);
+    }
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Contrôleur REST simple}]
+@RestController
+public class HelloController {
+    @GetMapping("/hello")
+    public String hello() {
+        return "Bonjour depuis Spring Boot !";
+    }
+}
+\end{lstlisting}
+
+\subsection{Commentaire}
+Ce prototype initialise un projet Spring Boot avec le starter \texttt{spring-boot-starter-web}. L'annotation \texttt{@SpringBootApplication} combine \texttt{@Configuration}, \texttt{@EnableAutoConfiguration} et \texttt{@ComponentScan}. Le serveur Tomcat embarqué démarre automatiquement sur le port 8080.
+
+\subsection{Capture}
+\capturePlaceholder{Prototype 1 -- Résultat de l'accès à /hello dans le navigateur}
+
+
+% ============================================
+\newpage
+\section{Prototype 2 : Injection de dépendances}
+
+\subsection{Objectif}
+Démontrer l'injection de dépendances avec \texttt{@Autowired} et la séparation en couche Service.
+
+\subsection{Code}
+
+\begin{lstlisting}[caption={Interface Service}]
+public interface GreetingService {
+    String greet(String name);
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Implémentation du Service}]
+@Service
+public class GreetingServiceImpl implements GreetingService {
+    @Override
+    public String greet(String name) {
+        return "Bonjour, " + name + " !";
+    }
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Contrôleur avec injection}]
+@RestController
+public class GreetingController {
+    @Autowired
+    private GreetingService greetingService;
+
+    @GetMapping("/greet")
+    public String greet(@RequestParam String name) {
+        return greetingService.greet(name);
+    }
+}
+\end{lstlisting}
+
+\subsection{Commentaire}
+L'injection de dépendances est un principe fondamental de Spring. Le conteneur IoC (Inversion of Control) crée et gère les beans. L'annotation \texttt{@Service} enregistre la classe comme bean. \texttt{@Autowired} permet à Spring d'injecter automatiquement le bean correspondant sans instanciation manuelle (\texttt{new}).
+
+\subsection{Capture}
+\capturePlaceholder{Prototype 2 -- Résultat de /greet?name=Ahmed}
+
+
+% ============================================
+\newpage
+\section{Prototype 3 : Thymeleaf et templates}
+
+\subsection{Objectif}
+Utiliser le moteur de templates \textbf{Thymeleaf} pour générer des vues HTML côté serveur.
+
+\subsection{Code}
+
+\begin{lstlisting}[caption={Contrôleur MVC avec Model}]
+@Controller
+public class PageController {
+    @GetMapping("/accueil")
+    public String accueil(Model model) {
+        model.addAttribute("message", "Bienvenue sur le portail !");
+        model.addAttribute("date", LocalDate.now());
+        return "accueil"; // -> templates/accueil.html
+    }
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=htmlstyle, caption={Template Thymeleaf accueil.html}]
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Accueil</title>
+</head>
+<body>
+    <h1 th:text="${message}">Message par defaut</h1>
+    <p>Date : <span th:text="${date}">2026-01-01</span></p>
+</body>
+</html>
+\end{lstlisting}
+
+\subsection{Commentaire}
+Contrairement à \texttt{@RestController} qui retourne directement des données, \texttt{@Controller} retourne le nom d'une vue Thymeleaf. L'objet \texttt{Model} permet de passer des données du contrôleur vers la vue. L'attribut \texttt{th:text} remplace le contenu d'une balise par la valeur dynamique, tout en gardant un rendu statique valide (Natural Templates).
+
+\subsection{Capture}
+\capturePlaceholder{Prototype 3 -- Page Thymeleaf rendue avec données dynamiques}
+
+
+% ============================================
+\newpage
+\section{Prototype 4 : Spring Data JPA et base de données}
+
+\subsection{Objectif}
+Configurer JPA avec Hibernate et une base de données H2 pour la persistance des données.
+
+\subsection{Code}
+
+\begin{lstlisting}[caption={Entité JPA}]
+@Entity
+@Table(name = "etudiants")
+public class Etudiant {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
+    private String nom;
+
+    @Email
+    @Column(nullable = false, unique = true)
+    private String email;
+
+    // Constructeurs, getters, setters...
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Repository Spring Data JPA}]
+@Repository
+public interface EtudiantRepository
+        extends JpaRepository<Etudiant, Long> {
+
+    Optional<Etudiant> findByEmail(String email);
+    List<Etudiant> findByNomContaining(String keyword);
+}
+\end{lstlisting}
+
+\begin{lstlisting}[style=propstyle, caption={application.properties -- Configuration H2}]
+spring.datasource.url=jdbc:h2:mem:testdb
+spring.datasource.driverClassName=org.h2.Driver
+spring.jpa.hibernate.ddl-auto=update
+spring.h2.console.enabled=true
+\end{lstlisting}
+
+\subsection{Commentaire}
+Spring Data JPA élimine le code boilerplate d'accès aux données. L'interface \texttt{JpaRepository} fournit automatiquement les méthodes CRUD. Les méthodes de requête sont dérivées du nom de la méthode (ex: \texttt{findByEmail}). Hibernate génère les tables SQL à partir des annotations JPA (\texttt{@Entity}, \texttt{@Table}, \texttt{@Column}).
+
+\subsection{Capture}
+\capturePlaceholder{Prototype 4 -- Console H2 montrant la table etudiants}
+
+
+% ============================================
+\newpage
+\section{Prototype 5 : Formulaires et Validation}
+
+\subsection{Objectif}
+Créer des formulaires HTML avec Thymeleaf et valider les données côté serveur avec \texttt{jakarta.validation}.
+
+\subsection{Code}
+
+\begin{lstlisting}[caption={DTO avec annotations de validation}]
+public class InscriptionDTO {
+    @NotBlank(message = "Le nom est obligatoire")
+    private String nom;
+
+    @Email(message = "Email invalide")
+    @NotBlank(message = "L'email est obligatoire")
+    private String email;
+
+    @Size(min = 8, message = "Min 8 caracteres")
+    private String motDePasse;
+
+    // Getters, setters...
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Contrôleur avec validation}]
+@PostMapping("/inscription")
+public String inscription(
+        @Valid @ModelAttribute InscriptionDTO dto,
+        BindingResult result, Model model) {
+    if (result.hasErrors()) {
+        return "inscription"; // retour au formulaire
+    }
+    // Traitement...
+    return "redirect:/login";
+}
+\end{lstlisting}
+
+\subsection{Commentaire}
+Les annotations de validation (\texttt{@NotBlank}, \texttt{@Email}, \texttt{@Size}) définissent les règles directement sur les champs du DTO. L'annotation \texttt{@Valid} déclenche la validation automatique. \texttt{BindingResult} contient les erreurs éventuelles. Thymeleaf affiche les messages d'erreur avec \texttt{th:errors}.
+
+\subsection{Capture}
+\capturePlaceholder{Prototype 5 -- Formulaire avec messages d'erreur de validation}
+
+
+% ============================================
+\newpage
+\section{Prototype 6 : Gestion de Session HTTP}
+
+\subsection{Objectif}
+Implémenter une gestion de session pour maintenir l'état de connexion d'un utilisateur entre les requêtes.
+
+\subsection{Code}
+
+\begin{lstlisting}[caption={Stockage en session lors de la connexion}]
+@PostMapping("/login")
+public String login(@RequestParam String email,
+                    @RequestParam String password,
+                    HttpSession session) {
+
+    Optional<User> user = userService
+            .authenticate(email, password);
+
+    if (user.isPresent()) {
+        session.setAttribute("userId", user.get().getId());
+        session.setAttribute("userName", user.get().getName());
+        return "redirect:/events";
+    }
+    return "redirect:/login?error";
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Vérification de session pour protéger une route}]
+@GetMapping("/events")
+public String events(HttpSession session, Model model) {
+    // Verification d'authentification
+    if (session.getAttribute("userId") == null) {
+        return "redirect:/login";
+    }
+    model.addAttribute("userName",
+            session.getAttribute("userName"));
+    return "events";
+}
+\end{lstlisting}
+
+\begin{lstlisting}[caption={Déconnexion -- invalidation de session}]
+@GetMapping("/logout")
+public String logout(HttpSession session) {
+    session.invalidate(); // Detruit la session
+    return "redirect:/login";
+}
+\end{lstlisting}
+
+\subsection{Commentaire}
+La session HTTP est un mécanisme côté serveur qui permet de ``se souvenir'' d'un utilisateur entre les requêtes. Spring gère les sessions via l'objet \texttt{HttpSession}. Les attributs de session persistent jusqu'à expiration (configurée à 30 minutes) ou invalidation explicite. C'est la méthode classique avant l'utilisation de tokens JWT.
+
+\subsection{Capture}
+\capturePlaceholder{Prototype 6 -- Nom d'utilisateur affiché après connexion via session}
+
+
+% ============================================
+\newpage
+\section{Prototype 7 : Fonctionnalités Spring 6}
+
+\subsection{Objectif}
+Démontrer des fonctionnalités avancées de \textbf{Spring 6 / Spring Boot 3} utilisées dans le projet.
+
+% --- Fonctionnalité 1 ---
+\subsection{Fonctionnalité 1 : Internationalisation (i18n) avec \texttt{LocaleResolver}}
+
+\begin{lstlisting}[caption={Configuration i18n -- WebConfig.java}]
+@Configuration
+public class WebConfig implements WebMvcConfigurer {
+
+    @Bean
+    public LocaleResolver localeResolver() {
+        SessionLocaleResolver resolver =
+                new SessionLocaleResolver();
+        resolver.setDefaultLocale(Locale.FRENCH);
+        return resolver;
+    }
+
+    @Bean
+    public LocaleChangeInterceptor
+            localeChangeInterceptor() {
+        LocaleChangeInterceptor interceptor =
+                new LocaleChangeInterceptor();
+        interceptor.setParamName("lang");
+        return interceptor;
+    }
+
+    @Override
+    public void addInterceptors(
+            InterceptorRegistry registry) {
+        registry.addInterceptor(
+                localeChangeInterceptor());
+    }
+}
+\end{lstlisting}
+
+\begin{commentbox}[Commentaire]
+Spring 6 fournit un mécanisme complet d'internationalisation via :
+\begin{itemize}
+    \item \texttt{SessionLocaleResolver} : stocke la locale dans la session HTTP
+    \item \texttt{LocaleChangeInterceptor} : intercepte le paramètre \texttt{?lang=fr|en|ar} dans l'URL
+    \item Les fichiers \texttt{messages\_fr.properties}, \texttt{messages\_en.properties}, \texttt{messages\_ar.properties} contiennent les traductions
+    \item Thymeleaf utilise la syntaxe \texttt{\#\{clé\}} pour résoudre les messages
+\end{itemize}
+\end{commentbox}
+
+\capturePlaceholder{Fonctionnalité 1 -- Interface en 3 langues (FR / EN / AR)}
+
+% --- Fonctionnalité 2 ---
+\subsection{Fonctionnalité 2 : Spring Data JPA -- Requêtes JPQL personnalisées}
+
+\begin{lstlisting}[caption={Recherche multilingue avec @Query -- EventRepository.java}]
+@Repository
+public interface EventRepository
+        extends JpaRepository<Event, Long> {
+
+    @Query("SELECT e FROM Event e WHERE " +
+        "LOWER(e.titleFr) LIKE " +
+        "LOWER(CONCAT('%', :keyword, '%')) OR " +
+        "LOWER(e.titleEn) LIKE " +
+        "LOWER(CONCAT('%', :keyword, '%')) OR " +
+        "LOWER(e.titleAr) LIKE " +
+        "LOWER(CONCAT('%', :keyword, '%'))")
+    List<Event> searchByKeyword(
+            @Param("keyword") String keyword);
+
+    List<Event> findByCategory(String category);
+}
+\end{lstlisting}
+
+\begin{commentbox}[Commentaire]
+Spring Data JPA (intégré dans Spring 6) offre deux approches pour les requêtes :
+\begin{itemize}
+    \item \textbf{Requêtes dérivées} : \texttt{findByCategory()} -- Spring génère le SQL à partir du nom
+    \item \textbf{Requêtes JPQL} : \texttt{@Query} -- pour des requêtes complexes comme la recherche multilingue
+    \item Le paramètre \texttt{:keyword} est lié via \texttt{@Param} pour éviter les injections SQL
+\end{itemize}
+\end{commentbox}
+
+\capturePlaceholder{Fonctionnalité 2 -- Résultat d'une recherche multilingue}
+
+% --- Fonctionnalité 3 ---
+\subsection{Fonctionnalité 3 : Switch Expressions (Java 17+)}
+
+\begin{lstlisting}[caption={Switch expression dans Event.java}]
+public String getTitle(String lang) {
+    return switch (lang) {
+        case "en" -> titleEn;
+        case "ar" -> titleAr;
+        default   -> titleFr;
+    };
+}
+
+public String getDescription(String lang) {
+    return switch (lang) {
+        case "en" -> descriptionEn;
+        case "ar" -> descriptionAr;
+        default   -> descriptionFr;
+    };
+}
+\end{lstlisting}
+
+\begin{commentbox}[Commentaire]
+Spring Boot 3 / Spring 6 requiert Java 17 minimum, ce qui permet d'utiliser les \textbf{switch expressions} (JEP 361). Avantages :
+\begin{itemize}
+    \item Syntaxe concise avec l'opérateur flèche \texttt{->}
+    \item Retourne directement une valeur (expression vs. statement)
+    \item Pas besoin de \texttt{break} -- pas de fall-through accidentel
+    \item Vérification d'exhaustivité à la compilation
+\end{itemize}
+\end{commentbox}
+
+\capturePlaceholder{Fonctionnalité 3 -- Événements affichés dans la langue sélectionnée}
+
+% --- Fonctionnalité 4 ---
+\subsection{Fonctionnalité 4 : \texttt{CommandLineRunner} pour l'initialisation}
+
+\begin{lstlisting}[caption={Initialisation de la BDD au démarrage -- DataInitializer.java}]
+@Configuration
+public class DataInitializer {
+
+    @Bean
+    public CommandLineRunner initData(
+            EventRepository eventRepository) {
+        return args -> {
+            eventRepository.save(new Event(
+                "Conference Intelligence Artificielle",
+                "Artificial Intelligence Conference",
+                // ... traductions arabe
+                "CONFERENCE",
+                LocalDate.of(2026, 6, 15),
+                "Amphitheatre A", "Amphitheater A",
+                // ... traductions arabe
+            ));
+            // ... autres evenements
+            System.out.println("Base initialisee avec "
+                + eventRepository.count()
+                + " evenements.");
+        };
+    }
+}
+\end{lstlisting}
+
+\begin{commentbox}[Commentaire]
+Le \texttt{CommandLineRunner} est un bean Spring exécuté au démarrage de l'application. Combiné avec une expression lambda (Java 8+), il permet d'initialiser la base de données avec des données de démonstration. C'est un pattern courant pour le prototypage et les tests.
+\end{commentbox}
+
+\capturePlaceholder{Fonctionnalité 4 -- Log console montrant l'initialisation réussie}
+
+% --- Fonctionnalité 5 ---
+\subsection{Fonctionnalité 5 : Thymeleaf Fragments et Layouts}
+
+\begin{lstlisting}[style=htmlstyle, caption={Définition d'un fragment -- header.html}]
+<nav class="navbar" th:fragment="navbar">
+    <a href="/" class="nav-brand">
+        <span th:text="#{nav.brand}">Portail</span>
+    </a>
+    <div class="lang-selector">
+        <a th:href="@{''(lang='fr')}">FR</a>
+        <a th:href="@{''(lang='en')}">EN</a>
+        <a th:href="@{''(lang='ar')}">AR</a>
+    </div>
+    <div th:if="${isLoggedIn}" class="nav-user">
+        <span th:text="#{nav.welcome}">Bienvenue</span>,
+        <strong th:text="${userName}">User</strong>
+        <a th:href="@{/logout}"
+           th:text="#{nav.logout}">Deconnexion</a>
+    </div>
+</nav>
+\end{lstlisting}
+
+\begin{lstlisting}[style=htmlstyle, caption={Utilisation du fragment dans une page}]
+<!-- Inclusion du fragment navbar -->
+<div th:replace="~{fragments/header :: navbar}"></div>
+
+<!-- Contenu de la page -->
+<main>
+    <!-- ... -->
+</main>
+
+<!-- Inclusion du footer -->
+<div th:replace="~{fragments/footer :: footer}"></div>
+\end{lstlisting}
+
+\begin{commentbox}[Commentaire]
+Thymeleaf propose un système de fragments pour réutiliser des composants HTML :
+\begin{itemize}
+    \item \texttt{th:fragment="nom"} définit un fragment réutilisable
+    \item \texttt{th:replace="\textasciitilde\{fichier :: nom\}"} inclut le fragment dans une page
+    \item Cela évite la duplication de code (DRY) pour la navbar et le footer
+    \item Les expressions conditionnelles \texttt{th:if} permettent un rendu dynamique
+\end{itemize}
+\end{commentbox}
+
+\capturePlaceholder{Fonctionnalité 5 -- Navbar réutilisée sur toutes les pages}
+
+% --- Fonctionnalité 6 ---
+\subsection{Fonctionnalité 6 : Hachage sécurisé avec BCrypt}
+
+\begin{lstlisting}[caption={Hachage et vérification BCrypt -- UserService.java}]
+@Service
+public class UserService {
+
+    private final BCryptPasswordEncoder
+        passwordEncoder = new BCryptPasswordEncoder();
+
+    // Regex : 8+ chars, 1 maj, 1 min, 1 chiffre
+    private static final Pattern STRONG_PASSWORD =
+        Pattern.compile(
+            "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).{8,}$");
+
+    public String register(String name, String email,
+            String password, String confirmPassword) {
+        if (!STRONG_PASSWORD.matcher(password).matches())
+            return "WEAK_PASSWORD";
+
+        // Hachage du mot de passe
+        String hashed = passwordEncoder.encode(password);
+        userRepository.save(
+            new User(name, email, hashed));
+        return null; // Succes
+    }
+
+    public Optional<User> authenticate(
+            String email, String password) {
+        Optional<User> user =
+            userRepository.findByEmail(email);
+        if (user.isPresent() && passwordEncoder
+                .matches(password,
+                         user.get().getPassword())) {
+            return user;
+        }
+        return Optional.empty();
+    }
+}
+\end{lstlisting}
+
+\begin{commentbox}[Commentaire]
+La sécurité des mots de passe est assurée par :
+\begin{itemize}
+    \item \textbf{BCrypt} : algorithme de hachage adaptatif avec salt intégré (module \texttt{spring-security-crypto})
+    \item \textbf{Validation regex} : force du mot de passe vérifiée avant hachage
+    \item \textbf{Jamais de stockage en clair} : seul le hash est enregistré en base
+    \item \texttt{passwordEncoder.matches()} compare le mot de passe en clair au hash stocké
+\end{itemize}
+\end{commentbox}
+
+\capturePlaceholder{Fonctionnalité 6 -- Inscription avec validation du mot de passe}
+
+
+% ============================================
+\newpage
+\part*{Partie B -- Portail Événements Étudiants Multilingue}
+\addcontentsline{toc}{part}{Partie B -- Portail Événements Étudiants Multilingue}
+
+\section{Stack Technique}
+
+\begin{center}
+\begin{tabular}{|>{\bfseries\color{primaryblue}}l|l|l|}
+    \hline
+    \textbf{Technologie} & \textbf{Version} & \textbf{Rôle} \\
+    \hline
+    Spring 6 (Spring Boot 3) & 3.2.5 & Framework web MVC \\
+    \hline
+    Hibernate & 6.x (intégré) & ORM -- Mapping objet-relationnel \\
+    \hline
+    MySQL / H2 & H2 en mémoire & Base de données \\
+    \hline
+    Thymeleaf & 3.1 (intégré) & Moteur de templates HTML \\
+    \hline
+    Java & 17+ & Langage de programmation \\
+    \hline
+    BCrypt & spring-security-crypto & Hachage des mots de passe \\
+    \hline
+    Maven & 3.9.6 & Gestion des dépendances \\
+    \hline
+\end{tabular}
+\end{center}
+
+\begin{infobox}[Note sur la base de données]
+Le projet utilise H2 en mémoire pour le prototypage. Pour passer à MySQL, il suffit de modifier \texttt{application.properties} :
+\begin{lstlisting}[style=propstyle]
+spring.datasource.url=jdbc:mysql://localhost:3306/evenementsdb
+spring.datasource.username=root
+spring.datasource.password=motdepasse
+spring.jpa.database-platform=org.hibernate.dialect.MySQLDialect
+\end{lstlisting}
+\end{infobox}
+
+
+% ============================================
+\section{Architecture du Projet}
+
+\begin{center}
+\begin{tikzpicture}[
+    box/.style={draw, rounded corners, minimum width=3.5cm, minimum height=1cm, align=center, font=\small\bfseries},
+    arrow/.style={->, thick, >=stealth}
+]
+    % Vue
+    \node[box, fill=blue!15, text=primaryblue] (vue) at (0,0) {Vue\\(Thymeleaf)};
+    % Contrôleur
+    \node[box, fill=green!15, text=green!50!black] (ctrl) at (5,0) {Contrôleur\\(Controller)};
+    % Service
+    \node[box, fill=orange!15, text=orange!60!black] (serv) at (10,0) {Service\\(Métier)};
+    % BDD
+    \node[box, fill=red!15, text=red!60!black] (bdd) at (10,-2.5) {Base de données\\(H2 / MySQL)};
+    % Repository
+    \node[box, fill=purple!15, text=purple!60!black] (repo) at (5,-2.5) {Repository\\(JPA)};
+
+    \draw[arrow] (vue) -- node[above, font=\tiny] {Requête} (ctrl);
+    \draw[arrow] (ctrl) -- node[above, font=\tiny] {Appel} (serv);
+    \draw[arrow] (serv) -- (repo);
+    \draw[arrow] (repo) -- (bdd);
+    \draw[arrow, dashed] (ctrl) -- node[left, font=\tiny] {Réponse} (vue);
+\end{tikzpicture}
+\end{center}
+
+
+% ============================================
+\section{Fonctionnalité 1 : Inscription avec Validation}
+
+\subsection{Description}
+Formulaire d'inscription avec validation complète côté serveur :
+\begin{itemize}
+    \item Vérification du format email (\texttt{@Email})
+    \item Force du mot de passe (regex : 8+ caractères, majuscule, minuscule, chiffre)
+    \item Confirmation du mot de passe
+    \item Unicité de l'email en base de données
+    \item Hachage BCrypt avant stockage
+\end{itemize}
+
+\subsection{Code clé}
+
+\begin{lstlisting}[caption={Validation dans UserService.java}]
+public String register(String name, String email,
+        String password, String confirmPassword) {
+    if (!password.equals(confirmPassword))
+        return "PASSWORD_MISMATCH";
+    if (!STRONG_PASSWORD.matcher(password).matches())
+        return "WEAK_PASSWORD";
+    if (userRepository.existsByEmail(email))
+        return "EMAIL_EXISTS";
+
+    String hashed = passwordEncoder.encode(password);
+    userRepository.save(new User(name, email, hashed));
+    return null;
+}
+\end{lstlisting}
+
+\subsection{Captures}
+
+\capturePlaceholder{Page d'inscription -- Formulaire vide (FR)}
+
+\capturePlaceholder{Inscription réussie -- Message de confirmation vert}
+
+
+% ============================================
+\newpage
+\section{Fonctionnalité 2 : Connexion et Session (Authentification)}
+
+\subsection{Description}
+Système de connexion basé sur les sessions HTTP. \textbf{Authentification nécessaire} pour accéder à la recherche d'événements.
+
+\begin{itemize}
+    \item Vérification email + mot de passe haché (BCrypt)
+    \item Stockage de l'identité dans la session HTTP
+    \item Affichage du nom de l'utilisateur en haut de l'écran
+    \item Protection des routes : redirection vers \texttt{/login} si non connecté
+    \item Déconnexion avec invalidation de la session
+\end{itemize}
+
+\subsection{Code clé}
+
+\begin{lstlisting}[caption={Protection de route dans EventController.java}]
+@GetMapping("/events")
+public String events(HttpSession session, Model model) {
+    // Verification authentification (session)
+    if (session.getAttribute("userId") == null) {
+        return "redirect:/login";
+    }
+    model.addAttribute("userName",
+            session.getAttribute("userName"));
+    model.addAttribute("isLoggedIn", true);
+    // ... chargement des evenements
+    return "events";
+}
+\end{lstlisting}
+
+\subsection{Captures}
+
+\capturePlaceholder{Page de connexion (FR)}
+
+\capturePlaceholder{Page événements avec ``Bienvenue, Ahmed Benali'' affiché dans la navbar}
+
+
+% ============================================
+\newpage
+\section{Fonctionnalité 3 : Recherche Multilingue (Authentification requise)}
+
+\subsection{Description}
+Recherche d'événements avec \textbf{authentification préalable requise}. La recherche s'effectue dans les 3 langues simultanément.
+
+\begin{itemize}
+    \item Recherche par mot-clé dans les titres et descriptions (FR, EN, AR)
+    \item Filtrage par catégorie (Conférence, Soirée, Atelier)
+    \item Affichage des résultats dans la langue sélectionnée
+    \item Requêtes JPQL personnalisées avec \texttt{@Query}
+\end{itemize}
+
+\subsection{Code clé}
+
+\begin{lstlisting}[caption={Service de recherche -- EventService.java}]
+@Service
+public class EventService {
+    @Autowired
+    private EventRepository eventRepository;
+
+    public List<Event> search(String keyword,
+                              String category) {
+        boolean hasKeyword = keyword != null
+                && !keyword.trim().isEmpty();
+        boolean hasCategory = category != null
+                && !category.equals("ALL");
+
+        if (hasKeyword && hasCategory)
+            return eventRepository
+                .searchByKeywordAndCategory(
+                    keyword.trim(), category);
+        else if (hasKeyword)
+            return eventRepository
+                .searchByKeyword(keyword.trim());
+        else if (hasCategory)
+            return eventRepository
+                .findByCategory(category);
+        else
+            return eventRepository.findAll();
+    }
+}
+\end{lstlisting}
+
+\subsection{Captures}
+
+\capturePlaceholder{Recherche du mot ``Intelligence'' -- 1 résultat filtré}
+
+\capturePlaceholder{Tous les événements affichés (sans filtre)}
+
+
+% ============================================
+\newpage
+\section{Multilingue : Support FR / EN / AR}
+
+\subsection{Mécanisme}
+
+Le changement de langue se fait en un clic via les drapeaux dans la barre de navigation. Le paramètre \texttt{?lang=} est intercepté et la locale est stockée en session.
+
+\subsection{Fichiers de messages}
+
+\begin{lstlisting}[style=propstyle, caption={messages\_fr.properties (extrait)}]
+nav.brand=Portail Evenements Etudiants
+events.title=Rechercher des Evenements
+events.search.button=Rechercher
+login.title=Connexion
+register.title=Creer un compte
+\end{lstlisting}
+
+\begin{lstlisting}[style=propstyle, caption={messages\_en.properties (extrait)}]
+nav.brand=Student Events Portal
+events.title=Search Events
+events.search.button=Search
+login.title=Login
+register.title=Create an Account
+\end{lstlisting}
+
+\begin{lstlisting}[style=propstyle, caption={messages\_ar.properties (extrait -- Unicode)}]
+nav.brand=\u0628\u0648\u0627\u0628\u0629 \u0641\u0639\u0627\u0644\u064A\u0627\u062A \u0627\u0644\u0637\u0644\u0628\u0629
+events.title=\u0627\u0644\u0628\u062D\u062B \u0639\u0646 \u0641\u0639\u0627\u0644\u064A\u0627\u062A
+\end{lstlisting}
+
+\subsection{Support RTL pour l'arabe}
+
+\begin{lstlisting}[style=htmlstyle, caption={Direction RTL automatique dans le HTML}]
+<html xmlns:th="http://www.thymeleaf.org"
+      th:lang="${#locale.language}"
+      th:dir="${#locale.language == 'ar'
+               ? 'rtl' : 'ltr'}">
+\end{lstlisting}
+
+\subsection{Captures comparatives}
+
+\capturePlaceholder{Interface en \textbf{Français} -- Direction LTR}
+
+\capturePlaceholder{Interface en \textbf{Anglais} -- Direction LTR}
+
+\capturePlaceholder{Interface en \textbf{Arabe} -- Direction RTL (droite-à-gauche)}
+
+
+% ============================================
+\newpage
+\section{Validation de Formulaire}
+
+\subsection{Validation côté serveur}
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+    \hline
+    \textbf{Champ} & \textbf{Règle} & \textbf{Méthode} \\
+    \hline
+    Nom & Obligatoire & \texttt{@NotBlank} \\
+    \hline
+    Email & Format valide + unique & \texttt{@Email} + vérification BDD \\
+    \hline
+    Mot de passe & $\geq$ 8 chars, 1 maj, 1 min, 1 chiffre & Regex \texttt{Pattern} \\
+    \hline
+    Confirmation & Doit correspondre au mot de passe & Comparaison manuelle \\
+    \hline
+\end{tabular}
+\end{center}
+
+\subsection{Validation côté client (HTML5)}
+
+\begin{lstlisting}[style=htmlstyle, caption={Attributs de validation HTML5}]
+<input type="email" id="email" name="email"
+       required
+       th:placeholder="#{register.email}"/>
+
+<input type="password" id="password" name="password"
+       required minlength="8"
+       th:placeholder="#{register.password}"/>
+\end{lstlisting}
+
+\subsection{Messages d'erreur multilingues}
+
+Les messages d'erreur sont également traduits dans les 3 langues :
+\begin{itemize}
+    \item FR : \textit{``Les mots de passe ne correspondent pas.''}
+    \item EN : \textit{``Passwords do not match.''}
+    \item AR : \textit{(message en arabe correspondant)}
+\end{itemize}
+
+\capturePlaceholder{Formulaire avec erreur de validation affichée}
+
+
+% ============================================
+\newpage
+\section{Bonnes Pratiques Appliquées}
+
+\begin{center}
+\begin{longtable}{|c|>{\raggedright\arraybackslash}p{4cm}|>{\raggedright\arraybackslash}p{7cm}|}
+    \hline
+    \textbf{\#} & \textbf{Bonne Pratique} & \textbf{Application} \\
+    \hline
+    1 & Architecture MVC & Séparation Modèle / Vue / Contrôleur / Service \\
+    \hline
+    2 & Hachage BCrypt & Mots de passe jamais stockés en clair \\
+    \hline
+    3 & Validation double & Côté serveur (regex) + côté client (HTML5) \\
+    \hline
+    4 & Session sécurisée & Timeout + invalidation à la déconnexion \\
+    \hline
+    5 & i18n externalisée & Messages dans \texttt{.properties}, pas en dur \\
+    \hline
+    6 & Spring Data JPA & Abstraction Repository, pas de SQL manuel \\
+    \hline
+    7 & Injection de dépendances & \texttt{@Autowired} pour découpler les couches \\
+    \hline
+    8 & Protection des routes & Vérification de session avant accès \\
+    \hline
+    9 & Fragments Thymeleaf & Composants réutilisables (header, footer) \\
+    \hline
+    10 & PRG Pattern & Post/Redirect/Get pour éviter les re-soumissions \\
+    \hline
+\end{longtable}
+\end{center}
+
+
+% ============================================
+\section{Conclusion}
+
+Ce TP nous a permis de comprendre et mettre en pratique les concepts fondamentaux du développement web Java EE avec Spring :
+
+\begin{enumerate}
+    \item \textbf{L'architecture MVC} structure le code de manière claire et maintenable, en séparant les responsabilités entre les couches Vue, Contrôleur, Service et Données.
+
+    \item \textbf{La gestion des utilisateurs} (inscription, connexion, session) est la base de tout système web. Le hachage BCrypt et la validation sont des pratiques de sécurité indispensables.
+
+    \item \textbf{L'internationalisation} (i18n) avec support de 3 langues (dont l'arabe RTL) montre comment rendre une application accessible à un public international.
+
+    \item \textbf{Spring Boot 3 / Spring 6} accélère considérablement le développement grâce à l'auto-configuration, l'injection de dépendances, et les starters.
+\end{enumerate}
+
+Ces fondations sont essentielles pour devenir un développeur Java web compétent avant d'utiliser des outils plus automatisés.
+
+
+\end{document}

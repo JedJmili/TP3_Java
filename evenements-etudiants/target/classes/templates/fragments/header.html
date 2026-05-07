@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:fragment="header">
+<head>
+    <meta charset="UTF-8"/>
+</head>
+<body>
+    <!-- ==================== BARRE DE NAVIGATION ==================== -->
+    <nav class="navbar" th:fragment="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">
+                <span class="brand-icon">🎓</span>
+                <span th:text="#{nav.brand}">Portail Événements</span>
+            </a>
+
+            <div class="nav-links">
+                <!-- Sélecteur de langue avec drapeaux -->
+                <div class="lang-selector">
+                    <a th:href="@{''(lang='fr')}" class="lang-flag" title="Français">🇫🇷</a>
+                    <a th:href="@{''(lang='en')}" class="lang-flag" title="English">🇬🇧</a>
+                    <a th:href="@{''(lang='ar')}" class="lang-flag" title="العربية">🇸🇦</a>
+                </div>
+
+                <!-- Liens de navigation -->
+                <div th:if="${isLoggedIn}" class="nav-user">
+                    <span class="user-greeting">
+                        <span th:text="#{nav.welcome}">Bienvenue</span>,
+                        <strong th:text="${userName}">Utilisateur</strong>
+                    </span>
+                    <a th:href="@{/events}" class="nav-link" th:text="#{nav.events}">Événements</a>
+                    <a th:href="@{/logout}" class="nav-link btn-logout" th:text="#{nav.logout}">Déconnexion</a>
+                </div>
+                <div th:unless="${isLoggedIn}" class="nav-auth">
+                    <a th:href="@{/login}" class="nav-link" th:text="#{nav.login}">Connexion</a>
+                    <a th:href="@{/register}" class="nav-link btn-register" th:text="#{nav.register}">Inscription</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+</body>
+</html>

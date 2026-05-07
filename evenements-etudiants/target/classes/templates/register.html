@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}"
+      th:dir="${#locale.language == 'ar' ? 'rtl' : 'ltr'}">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="#{register.title} + ' - ' + #{nav.brand}">Inscription</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div th:replace="~{fragments/header :: navbar}"></div>
+
+    <!-- Contenu principal -->
+    <main class="auth-page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <div class="auth-icon">📝</div>
+                    <h1 th:text="#{register.title}">Créer un compte</h1>
+                </div>
+
+                <!-- Message d'erreur -->
+                <div th:if="${error}" class="alert alert-error">
+                    <span>⚠️</span>
+                    <span th:text="#{${error}}">Erreur</span>
+                </div>
+
+                <!-- Formulaire d'inscription -->
+                <form th:action="@{/register}" method="post" class="auth-form">
+                    <div class="form-group">
+                        <label for="name" th:text="#{register.name}">Nom</label>
+                        <input type="text" id="name" name="name" required
+                               th:placeholder="#{register.name}"
+                               th:value="${name}"
+                               autocomplete="name"/>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" th:text="#{register.email}">Email</label>
+                        <input type="email" id="email" name="email" required
+                               th:placeholder="#{register.email}"
+                               th:value="${email}"
+                               autocomplete="email"/>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" th:text="#{register.password}">Mot de passe</label>
+                        <input type="password" id="password" name="password" required
+                               th:placeholder="#{register.password}"
+                               minlength="8"
+                               autocomplete="new-password"/>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword" th:text="#{register.confirm}">Confirmer</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required
+                               th:placeholder="#{register.confirm}"
+                               minlength="8"
+                               autocomplete="new-password"/>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" th:text="#{register.submit}">S'inscrire</button>
+                </form>
+
+                <div class="auth-footer">
+                    <p>
+                        <span th:text="#{register.has.account}">Déjà un compte ?</span>
+                        <a th:href="@{/login}" th:text="#{register.login.link}">Se connecter</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

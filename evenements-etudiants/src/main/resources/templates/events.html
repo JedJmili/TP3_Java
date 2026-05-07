@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:lang="${#locale.language}"
+      th:dir="${#locale.language == 'ar' ? 'rtl' : 'ltr'}">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title th:text="#{events.title} + ' - ' + #{nav.brand}">Événements</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <div th:replace="~{fragments/header :: navbar}"></div>
+
+    <!-- Contenu principal -->
+    <main class="events-page">
+        <div class="events-container">
+
+            <!-- En-tête de la page -->
+            <div class="events-header">
+                <h1 th:text="#{events.title}">Rechercher des Événements</h1>
+            </div>
+
+            <!-- Barre de recherche -->
+            <div class="search-section">
+                <form th:action="@{/events}" method="get" class="search-form">
+                    <div class="search-bar">
+                        <input type="text" name="keyword" id="keyword"
+                               th:placeholder="#{events.search}"
+                               th:value="${keyword}"
+                               class="search-input"/>
+                        <select name="category" id="category" class="search-select">
+                            <option value="ALL" th:text="#{events.category.all}"
+                                    th:selected="${selectedCategory == null or selectedCategory == 'ALL'}">Toutes</option>
+                            <option value="CONFERENCE" th:text="#{events.conference}"
+                                    th:selected="${selectedCategory == 'CONFERENCE'}">Conférence</option>
+                            <option value="PARTY" th:text="#{events.party}"
+                                    th:selected="${selectedCategory == 'PARTY'}">Soirée</option>
+                            <option value="WORKSHOP" th:text="#{events.workshop}"
+                                    th:selected="${selectedCategory == 'WORKSHOP'}">Atelier</option>
+                        </select>
+                        <button type="submit" class="btn btn-search" th:text="#{events.search.button}">Rechercher</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Liste des événements -->
+            <div class="events-grid" th:if="${not #lists.isEmpty(events)}">
+                <div class="event-card" th:each="event : ${events}">
+                    <!-- Badge catégorie -->
+                    <div class="event-category-badge"
+                         th:classappend="${event.category == 'CONFERENCE'} ? 'badge-conference' :
+                                         (${event.category == 'PARTY'} ? 'badge-party' : 'badge-workshop')">
+                        <span th:if="${event.category == 'CONFERENCE'}" th:text="#{events.conference}">Conférence</span>
+                        <span th:if="${event.category == 'PARTY'}" th:text="#{events.party}">Soirée</span>
+                        <span th:if="${event.category == 'WORKSHOP'}" th:text="#{events.workshop}">Atelier</span>
+                    </div>
+
+                    <!-- Titre -->
+                    <h3 class="event-title" th:text="${event.getTitle(currentLang)}">Titre</h3>
+
+                    <!-- Description -->
+                    <p class="event-description" th:text="${event.getDescription(currentLang)}">Description</p>
+
+                    <!-- Détails -->
+                    <div class="event-details">
+                        <div class="event-detail">
+                            <span class="detail-icon">📅</span>
+                            <span th:text="${event.eventDate}">Date</span>
+                        </div>
+                        <div class="event-detail">
+                            <span class="detail-icon">📍</span>
+                            <span th:text="${event.getLocation(currentLang)}">Lieu</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aucun résultat -->
+            <div class="no-results" th:if="${#lists.isEmpty(events)}">
+                <div class="no-results-icon">🔍</div>
+                <p th:text="#{events.no.results}">Aucun événement trouvé.</p>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>
